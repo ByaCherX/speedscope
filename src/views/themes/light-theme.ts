@@ -7,15 +7,18 @@ import {Theme} from './theme'
 // active theme.
 enum Colors {
   WHITE = '#FFFFFF',
-  OFF_WHITE = '#F6F6F6',
-  LIGHT_GRAY = '#BDBDBD',
-  GRAY = '#666666',
-  DARK_GRAY = '#222222',
-  OFF_BLACK = '#111111',
-  BLACK = '#000000',
-  DARK_BLUE = '#2F80ED',
-  PALE_DARK_BLUE = '#8EB7ED',
-  GREEN = '#6FCF97',
+  OFF_WHITE = '#F4F6F8',
+  HOVER_GRAY = '#EDF1F5',
+  TAB_GRAY = '#E6EAEE',
+  GRAY = '#6A737D',
+  ALT_FG_MUTED = '#586069',
+  CHARCOAL = '#24292E',
+  DARK_BLUE = '#0366D6',
+  PALE_DARK_BLUE = '#C8E1FF',
+  GREEN = '#28A745',
+  LOW_HEAT_GREEN = '#22863A',
+  RED = '#D73A49',
+  AMBER = '#B08800',
   YELLOW = '#FEDC62',
   ORANGE = '#FFAC02',
 }
@@ -36,33 +39,44 @@ const colorForBucketGLSL = `
   vec3 colorForBucket(float t) {
     float x = triangle(30.0 * t);
     float H = 360.0 * (0.9 * t);
-    float C = ${C_0.toFixed(1)} + ${C_d.toFixed(1)} * x;
-    float L = ${L_0.toFixed(1)} - ${L_d.toFixed(1)} * x;
+    float C = ${C_0.toFixed(2)} + ${C_d.toFixed(2)} * x;
+    float L = ${L_0.toFixed(2)} - ${L_d.toFixed(2)} * x;
     return hcl2rgb(H, C, L);
   }
 `
 
 export const lightTheme: Theme = {
-  fgPrimaryColor: Colors.BLACK,
-  fgSecondaryColor: Colors.LIGHT_GRAY,
+  fgPrimaryColor: Colors.CHARCOAL,
+  fgSecondaryColor: Colors.GRAY,
 
   bgPrimaryColor: Colors.WHITE,
   bgSecondaryColor: Colors.OFF_WHITE,
 
-  altFgPrimaryColor: Colors.WHITE,
-  altFgSecondaryColor: Colors.LIGHT_GRAY,
+  altFgPrimaryColor: Colors.CHARCOAL,
+  altFgSecondaryColor: Colors.ALT_FG_MUTED,
 
-  altBgPrimaryColor: Colors.BLACK,
-  altBgSecondaryColor: Colors.DARK_GRAY,
+  altBgPrimaryColor: Colors.OFF_WHITE,
+  altBgSecondaryColor: Colors.TAB_GRAY,
 
   selectionPrimaryColor: Colors.DARK_BLUE,
   selectionSecondaryColor: Colors.PALE_DARK_BLUE,
 
   weightColor: Colors.GREEN,
 
-  searchMatchTextColor: Colors.BLACK,
+  searchMatchTextColor: Colors.CHARCOAL,
   searchMatchPrimaryColor: Colors.ORANGE,
   searchMatchSecondaryColor: Colors.YELLOW,
+
+  bgHoverColor: Colors.HOVER_GRAY,
+  bgElevatedColor: Colors.WHITE,
+  borderColor: 'rgba(27, 31, 35, 0.12)',
+  guideLineColor: 'rgba(27, 31, 35, 0.12)',
+  heatHighColor: Colors.RED,
+  heatMediumColor: Colors.AMBER,
+  heatLowColor: Colors.LOW_HEAT_GREEN,
+  heatMutedColor: Colors.GRAY,
+  appCodeColor: Colors.DARK_BLUE,
+  libraryCodeColor: Colors.GRAY,
 
   colorForBucket,
   colorForBucketGLSL,

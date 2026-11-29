@@ -4,7 +4,7 @@ import {ProfileTableViewContainer} from './profile-table-view'
 import {h, JSX, createContext} from 'preact'
 import {memo} from 'preact/compat'
 import {useCallback, useMemo, useContext} from 'preact/hooks'
-import {commonStyle, Sizes, FontSize} from './style'
+import {commonStyle, FontSize} from './style'
 import {InvertedCallerFlamegraphView} from './inverted-caller-flamegraph-view'
 import {CalleeFlamegraphView} from './callee-flamegraph-view'
 import {SandwichSearchView} from './sandwich-search-view'
@@ -103,7 +103,7 @@ const getStyle = withTheme(theme =>
       alignItems: 'flex-start',
       fontSize: FontSize.TITLE,
       width: FontSize.TITLE * 1.2,
-      borderRight: `1px solid ${theme.fgSecondaryColor}`,
+      borderRight: `1px solid ${theme.borderColor}`,
     },
     flamechartLabelParentBottom: {
       justifyContent: 'flex-start',
@@ -121,11 +121,11 @@ const getStyle = withTheme(theme =>
     },
     callersAndCallees: {
       flex: 1,
-      borderLeft: `${Sizes.SEPARATOR_HEIGHT}px solid ${theme.fgSecondaryColor}`,
+      borderLeft: `1px solid ${theme.borderColor}`,
     },
     divider: {
-      height: 2,
-      background: theme.fgSecondaryColor,
+      height: 1,
+      background: theme.borderColor,
     },
   }),
 )

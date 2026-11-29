@@ -1,4 +1,5 @@
 import {getHashParams} from './hash-params'
+import {ViewMode} from './view-mode'
 
 test('getHashParams', () => {
   expect(getHashParams('')).toEqual({})
@@ -24,4 +25,8 @@ test('getHashParams', () => {
   })
   expect(getHashParams('#abc=bcd')).toEqual({})
   expect(getHashParams('garbage')).toEqual({})
+  expect(getHashParams('#view=call-tree')).toEqual({viewMode: ViewMode.CALL_TREE})
+  expect(getHashParams('#view=time-ordered')).toEqual({viewMode: ViewMode.CHRONO_FLAME_CHART})
+  expect(getHashParams('#view=left-heavy')).toEqual({viewMode: ViewMode.LEFT_HEAVY_FLAME_GRAPH})
+  expect(getHashParams('#view=sandwich')).toEqual({viewMode: ViewMode.SANDWICH_VIEW})
 })

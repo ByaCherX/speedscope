@@ -70,21 +70,24 @@ export function Hovertip(props: HovertipProps) {
   )
 }
 
-const HOVERTIP_PADDING = 2
+const HOVERTIP_PADDING = 4
 
 const getStyle = withTheme(theme =>
   StyleSheet.create({
     hoverTip: {
       position: 'absolute',
-      background: theme.bgPrimaryColor,
-      border: '1px solid black',
+      background: theme.bgElevatedColor,
+      color: theme.fgPrimaryColor,
+      border: `1px solid ${theme.borderColor}`,
+      borderRadius: 6,
+      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
       maxWidth: Sizes.TOOLTIP_WIDTH_MAX,
-      paddingTop: HOVERTIP_PADDING,
-      paddingBottom: HOVERTIP_PADDING,
+      padding: '5px 8px',
       pointerEvents: 'none',
       userSelect: 'none',
       fontSize: FontSize.LABEL,
       fontFamily: FontFamily.MONOSPACE,
+      lineHeight: '16px',
       zIndex: ZIndex.HOVERTIP,
     },
     hoverTipRow: {

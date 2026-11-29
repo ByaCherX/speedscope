@@ -174,6 +174,10 @@ export class Profile {
     return this.totalWeight
   }
 
+  getSampleCount() {
+    return this.samples.length
+  }
+
   private totalNonIdleWeight: number | null = null
   getTotalNonIdleWeight() {
     if (this.totalNonIdleWeight === null) {

@@ -27,6 +27,18 @@ export interface Theme {
   searchMatchPrimaryColor: string
   searchMatchSecondaryColor: string
 
+  // Pyinstrument-style semantic UI tokens (CSS-only)
+  bgHoverColor: string
+  bgElevatedColor: string
+  borderColor: string
+  guideLineColor: string
+  heatHighColor: string
+  heatMediumColor: string
+  heatLowColor: string
+  heatMutedColor: string
+  appCodeColor: string
+  libraryCodeColor: string
+
   colorForBucket: (t: number) => Color
   colorForBucketGLSL: string
 }

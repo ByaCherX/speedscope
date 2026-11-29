@@ -1,4 +1,5 @@
 export const enum ViewMode {
+  CALL_TREE,
   CHRONO_FLAME_CHART,
   LEFT_HEAVY_FLAME_GRAPH,
   SANDWICH_VIEW,

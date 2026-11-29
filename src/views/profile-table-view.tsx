@@ -2,7 +2,7 @@ import {h, JSX, ComponentChild} from 'preact'
 import {StyleSheet, css} from 'aphrodite'
 import {Profile, Frame} from '../lib/profile'
 import {formatPercent} from '../lib/utils'
-import {FontSize, Sizes, commonStyle} from './style'
+import {FontFamily, FontSize, Sizes, commonStyle} from './style'
 import {ColorChit} from './color-chit'
 import {ListItem, ScrollableListView} from './scrollable-list-view'
 import {createGetCSSColorForFrame, getFrameToColorBucket} from '../app-state/getters'
@@ -353,11 +353,15 @@ const getStyle = withTheme(theme =>
       width: '100%',
       fontSize: FontSize.LABEL,
       background: theme.bgPrimaryColor,
+      fontFamily: FontFamily.SANS_SERIF,
     },
     tableHeader: {
-      borderBottom: `2px solid ${theme.bgSecondaryColor}`,
+      borderBottom: `1px solid ${theme.borderColor}`,
+      background: theme.bgSecondaryColor,
       textAlign: 'left',
-      color: theme.fgPrimaryColor,
+      color: theme.fgSecondaryColor,
+      fontSize: 11,
+      fontWeight: 600,
       userSelect: 'none',
     },
     sortIcon: {
@@ -368,13 +372,20 @@ const getStyle = withTheme(theme =>
     tableRow: {
       background: theme.bgPrimaryColor,
       height: Sizes.FRAME_HEIGHT,
+      cursor: 'pointer',
+      ':hover': {
+        background: theme.bgHoverColor,
+      },
     },
     tableRowEven: {
       background: theme.bgSecondaryColor,
     },
     tableRowSelected: {
-      background: theme.selectionPrimaryColor,
-      color: theme.altFgPrimaryColor,
+      background: theme.selectionSecondaryColor,
+      color: theme.fgPrimaryColor,
+      ':hover': {
+        background: theme.selectionSecondaryColor,
+      },
     },
     numericCell: {
       textOverflow: 'ellipsis',
@@ -382,6 +393,7 @@ const getStyle = withTheme(theme =>
       whiteSpace: 'nowrap',
       position: 'relative',
       textAlign: 'right',
+      fontFamily: FontFamily.MONOSPACE,
       paddingRight: Sizes.FRAME_HEIGHT,
       width: 6 * Sizes.FRAME_HEIGHT,
       minWidth: 6 * Sizes.FRAME_HEIGHT,

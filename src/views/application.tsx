@@ -5,7 +5,7 @@ import {h} from 'preact'
 import {StyleSheet, css} from 'aphrodite'
 
 import {ProfileGroup, SymbolRemapper} from '../lib/profile'
-import {FontFamily, FontSize, Duration} from './style'
+import {FontFamily, Duration} from './style'
 import {importEmscriptenSymbolMap as importEmscriptenSymbolRemapper} from '../lib/emscripten'
 import {saveToFile} from '../lib/file-format'
 import {ActiveProfileState} from '../app-state/active-profile-state'
@@ -20,6 +20,8 @@ import {ProfileGroupState} from '../app-state/profile-group'
 import {HashParams} from '../lib/hash-params'
 import {StatelessComponent} from '../lib/preact-helpers'
 import {SandwichViewContainer} from './sandwich-view'
+import {CallTreeView} from './call-tree-view'
+import {ImportIcon, LogoIcon} from './icons'
 
 const importModule = import('../import')
 
@@ -347,11 +349,19 @@ export class Application extends StatelessComponent<ApplicationProps> {
   }
 
   onWindowKeyPress = async (ev: KeyboardEvent) => {
+    if (
+      document.activeElement &&
+      ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+    ) {
+      return
+    }
     if (ev.key === '1') {
-      this.props.setViewMode(ViewMode.CHRONO_FLAME_CHART)
+      this.props.setViewMode(ViewMode.CALL_TREE)
     } else if (ev.key === '2') {
-      this.props.setViewMode(ViewMode.LEFT_HEAVY_FLAME_GRAPH)
+      this.props.setViewMode(ViewMode.CHRONO_FLAME_CHART)
     } else if (ev.key === '3') {
+      this.props.setViewMode(ViewMode.LEFT_HEAVY_FLAME_GRAPH)
+    } else if (ev.key === '4') {
       this.props.setViewMode(ViewMode.SANDWICH_VIEW)
     } else if (ev.key === 'r') {
       const {flattenRecursion} = this.props
@@ -472,69 +482,75 @@ export class Application extends StatelessComponent<ApplicationProps> {
 
     return (
       <div className={css(style.landingContainer)}>
-        <div className={css(style.landingMessage)}>
-          <p className={css(style.landingP)}>
-            👋 Hi there! Welcome to 🔬speedscope, an interactive{' '}
-            <a
-              className={css(style.link)}
-              href="http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html"
-            >
-              flamegraph
-            </a>{' '}
-            visualizer. Use it to help you make your software faster.
-          </p>
-          {canUseXHR ? (
-            <p className={css(style.landingP)}>
-              Drag and drop a profile file onto this window to get started, click the big blue
-              button below to browse for a profile to explore, or{' '}
-              <a tabIndex={0} className={css(style.link)} onClick={this.loadExample}>
-                click here
-              </a>{' '}
-              to load an example profile.
-            </p>
-          ) : (
-            <p className={css(style.landingP)}>
-              Drag and drop a profile file onto this window to get started, or click the big blue
-              button below to browse for a profile to explore.
-            </p>
-          )}
-          <div className={css(style.browseButtonContainer)}>
-            <input
-              type="file"
-              name="file"
-              id="file"
-              onChange={this.onFileSelect}
-              className={css(style.hide)}
-            />
-            <label for="file" className={css(style.browseButton)} tabIndex={0}>
-              Browse
-            </label>
+        <div className={css(style.landingCard)}>
+          <div className={css(style.landingHeader)}>
+            <LogoIcon size={28} />
+            <div>
+              <h1 className={css(style.landingTitle)}>speedscope</h1>
+              <p className={css(style.landingSubtitle)}>
+                Interactive call tree &amp; flamegraph performance profiler
+              </p>
+            </div>
           </div>
 
-          <p className={css(style.landingP)}>
-            See the{' '}
-            <a
-              className={css(style.link)}
-              href="https://github.com/jlfwong/speedscope#usage"
-              target="_blank"
-            >
-              documentation
-            </a>{' '}
-            for information about supported file formats, keyboard shortcuts, and how to navigate
-            around the profile.
-          </p>
+          <div className={css(style.dropzoneBox)}>
+            <ImportIcon size={28} className={css(style.dropzoneIcon)} />
+            <p className={css(style.dropzoneText)}>
+              Drag &amp; drop a profile file here, paste from clipboard, or choose a file
+            </p>
+            <div className={css(style.landingActions)}>
+              <input
+                type="file"
+                name="file"
+                id="file"
+                onChange={this.onFileSelect}
+                className={css(style.hide)}
+              />
+              <label for="file" className={css(style.browseButton)} tabIndex={0}>
+                Open Profile
+              </label>
+              {canUseXHR && (
+                <button
+                  type="button"
+                  className={css(style.exampleButton)}
+                  onClick={this.loadExample}
+                >
+                  Load Example Profile
+                </button>
+              )}
+            </div>
+          </div>
 
-          <p className={css(style.landingP)}>
-            speedscope is open source. Please{' '}
-            <a
-              className={css(style.link)}
-              target="_blank"
-              href="https://github.com/jlfwong/speedscope/issues"
-            >
-              report any issues on GitHub
-            </a>
-            .
-          </p>
+          <div className={css(style.landingFooter)}>
+            <div className={css(style.shortcutHints)}>
+              <span className={css(style.shortcutChip)}>
+                <kbd className={css(style.kbd)}>Ctrl+O</kbd> Open
+              </span>
+              <span className={css(style.shortcutChip)}>
+                <kbd className={css(style.kbd)}>Ctrl+V</kbd> Paste
+              </span>
+              <span className={css(style.shortcutChip)}>
+                <kbd className={css(style.kbd)}>1–4</kbd> Switch views
+              </span>
+            </div>
+            <div className={css(style.footerLinks)}>
+              <a
+                className={css(style.link)}
+                href="https://github.com/ByaCherX/speedscope#usage"
+                target="_blank"
+              >
+                Documentation
+              </a>
+              <span className={css(style.footerSep)}>·</span>
+              <a
+                className={css(style.link)}
+                target="_blank"
+                href="https://github.com/ByaCherX/speedscope/issues"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     )
@@ -572,6 +588,9 @@ export class Application extends StatelessComponent<ApplicationProps> {
     }
 
     switch (viewMode) {
+      case ViewMode.CALL_TREE: {
+        return <CallTreeView activeProfileState={activeProfileState} />
+      }
       case ViewMode.CHRONO_FLAME_CHART: {
         return <ChronoFlamechartView activeProfileState={activeProfileState} glCanvas={glCanvas} />
       }
@@ -653,7 +672,7 @@ const getStyle = withTheme(theme =>
       display: 'flex',
       flexDirection: 'column',
       position: 'relative',
-      fontFamily: FontFamily.MONOSPACE,
+      fontFamily: FontFamily.SANS_SERIF,
       lineHeight: '20px',
       color: theme.fgPrimaryColor,
     },
@@ -667,8 +686,10 @@ const getStyle = withTheme(theme =>
       left: 0,
       width: '100%',
       height: '100%',
-      border: `5px dashed ${theme.selectionPrimaryColor}`,
+      border: `3px dashed ${theme.selectionPrimaryColor}`,
+      background: 'rgba(93, 179, 255, 0.06)',
       pointerEvents: 'none',
+      zIndex: 20,
     },
     contentContainer: {
       position: 'relative',
@@ -682,43 +703,150 @@ const getStyle = withTheme(theme =>
       alignItems: 'center',
       justifyContent: 'center',
       flex: 1,
+      background: theme.bgPrimaryColor,
+      padding: 24,
     },
-    landingMessage: {
-      maxWidth: 600,
+    landingCard: {
+      width: '100%',
+      maxWidth: 560,
+      background: theme.bgSecondaryColor,
+      border: `1px solid ${theme.borderColor}`,
+      borderRadius: 12,
+      padding: 32,
+      boxShadow: '0 16px 40px rgba(0, 0, 0, 0.25)',
     },
-    landingP: {
-      marginBottom: 16,
+    landingHeader: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 14,
+      marginBottom: 24,
+    },
+    landingTitle: {
+      fontSize: 20,
+      fontWeight: 700,
+      color: theme.fgPrimaryColor,
+      letterSpacing: '-0.02em',
+      lineHeight: '24px',
+    },
+    landingSubtitle: {
+      fontSize: 13,
+      color: theme.fgSecondaryColor,
+      marginTop: 2,
+    },
+    dropzoneBox: {
+      border: `1.5px dashed ${theme.borderColor}`,
+      borderRadius: 10,
+      background: theme.bgPrimaryColor,
+      padding: '28px 20px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      textAlign: 'center',
+      marginBottom: 20,
+    },
+    dropzoneIcon: {
+      color: theme.selectionPrimaryColor,
+      marginBottom: 10,
+      opacity: 0.9,
+    },
+    dropzoneText: {
+      fontSize: 13,
+      color: theme.fgSecondaryColor,
+      marginBottom: 18,
+      maxWidth: 360,
+    },
+    landingActions: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 10,
+      flexWrap: 'wrap',
     },
     hide: {
       display: 'none',
     },
-    browseButtonContainer: {
-      display: 'flex',
+    browseButton: {
+      display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    browseButton: {
-      marginBottom: 16,
-      height: 72,
-      flex: 1,
-      maxWidth: 256,
-      textAlign: 'center',
-      fontSize: FontSize.BIG_BUTTON,
-      lineHeight: '72px',
+      height: 38,
+      padding: '0 20px',
+      borderRadius: 8,
+      fontSize: 13,
+      fontWeight: 600,
       background: theme.selectionPrimaryColor,
-      color: theme.altFgPrimaryColor,
-      transition: `all ${Duration.HOVER_CHANGE} ease-in`,
+      color: '#111619',
+      cursor: 'pointer',
+      transition: `all ${Duration.HOVER_CHANGE} ease`,
       ':hover': {
-        background: theme.selectionSecondaryColor,
+        opacity: 0.9,
       },
+    },
+    exampleButton: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: 38,
+      padding: '0 16px',
+      borderRadius: 8,
+      border: `1px solid ${theme.borderColor}`,
+      background: theme.altBgPrimaryColor,
+      color: theme.fgPrimaryColor,
+      fontFamily: FontFamily.SANS_SERIF,
+      fontSize: 13,
+      fontWeight: 500,
+      cursor: 'pointer',
+      transition: `all ${Duration.HOVER_CHANGE} ease`,
+      ':hover': {
+        background: theme.bgHoverColor,
+        borderColor: theme.fgSecondaryColor,
+      },
+    },
+    landingFooter: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: 12,
+      paddingTop: 14,
+      borderTop: `1px solid ${theme.borderColor}`,
+      fontSize: 12,
+      color: theme.fgSecondaryColor,
+    },
+    shortcutHints: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+    },
+    shortcutChip: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 5,
+    },
+    kbd: {
+      fontFamily: FontFamily.MONOSPACE,
+      fontSize: 11,
+      padding: '1px 5px',
+      borderRadius: 4,
+      background: theme.altBgPrimaryColor,
+      border: `1px solid ${theme.borderColor}`,
+      color: theme.fgPrimaryColor,
+    },
+    footerLinks: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+    },
+    footerSep: {
+      opacity: 0.4,
     },
     link: {
       color: theme.selectionPrimaryColor,
       cursor: 'pointer',
       textDecoration: 'none',
-      transition: `all ${Duration.HOVER_CHANGE} ease-in`,
+      transition: `all ${Duration.HOVER_CHANGE} ease`,
       ':hover': {
-        color: theme.selectionSecondaryColor,
+        textDecoration: 'underline',
       },
     },
   }),

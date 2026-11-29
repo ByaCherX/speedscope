@@ -1,24 +1,27 @@
 import {StyleSheet} from 'aphrodite'
 
 export enum FontFamily {
-  MONOSPACE = '"Source Code Pro", Courier, monospace',
+  MONOSPACE = 'Consolas, "Source Code Pro", Courier, monospace',
+  SANS_SERIF = 'Consolas, "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
 }
 
 export enum FontSize {
-  LABEL = 10,
-  TITLE = 12,
-  BIG_BUTTON = 36,
+  LABEL = 11,
+  TITLE = 13,
+  BIG_BUTTON = 18,
 }
 
 export enum Sizes {
   MINIMAP_HEIGHT = 100,
-  DETAIL_VIEW_HEIGHT = 150,
+  DETAIL_VIEW_HEIGHT = 160,
   TOOLTIP_WIDTH_MAX = 900,
-  TOOLTIP_HEIGHT_MAX = 80,
-  SEPARATOR_HEIGHT = 2,
-  FRAME_HEIGHT = 20,
-  TOOLBAR_HEIGHT = 20,
-  TOOLBAR_TAB_HEIGHT = TOOLBAR_HEIGHT - SEPARATOR_HEIGHT,
+  TOOLTIP_HEIGHT_MAX = 100,
+  SEPARATOR_HEIGHT = 1,
+  FRAME_HEIGHT = 22,
+  TOOLBAR_HEIGHT = 46,
+  TOOLBAR_TAB_HEIGHT = 34,
+  HEADER_TABS_HEIGHT = 38,
+  CALL_TREE_ROW_HEIGHT = 28,
 }
 
 export enum Duration {

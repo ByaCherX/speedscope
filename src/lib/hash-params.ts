@@ -9,6 +9,8 @@ export interface HashParams {
 
 function getViewMode(value: string): ViewMode | null {
   switch (value) {
+    case 'call-tree':
+      return ViewMode.CALL_TREE
     case 'time-ordered':
       return ViewMode.CHRONO_FLAME_CHART
     case 'left-heavy':

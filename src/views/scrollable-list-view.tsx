@@ -23,6 +23,8 @@ interface ScrollableListViewProps {
   ) => JSX.Element | JSX.Element[] | null
   className?: string
   initialIndexInView?: number | null
+  scrollToIndex?: number | null
+  scrollTrigger?: number
 }
 
 export const ScrollableListView = ({
@@ -31,6 +33,8 @@ export const ScrollableListView = ({
   renderItems,
   className,
   initialIndexInView,
+  scrollToIndex,
+  scrollTrigger,
 }: ScrollableListViewProps) => {
   const [viewportSize, setViewportSize] = useState<number | null>(null)
   const [viewportScrollOffset, setViewportScrollOffset] = useState<number>(0)
@@ -127,6 +131,22 @@ export const ScrollableListView = ({
       window.removeEventListener('resize', resizeListener)
     }
   }, [widthOrHeight])
+
+  useEffect(() => {
+    if (scrollToIndex == null || scrollToIndex < 0 || scrollToIndex >= items.length) {
+      return
+    }
+    const viewport = viewportRef.current
+    if (!viewport) return
+    let targetOffset = 0
+    for (let i = 0; i < scrollToIndex; i++) {
+      targetOffset += items[i].size
+    }
+    const vpSize = viewportSize ?? viewport.getBoundingClientRect()[widthOrHeight]
+    const centeredOffset = Math.max(0, targetOffset - vpSize / 3)
+    viewport.scrollTo({[leftOrTop]: centeredOffset})
+    setViewportScrollOffset(centeredOffset)
+  }, [scrollToIndex, scrollTrigger, items, viewportSize, widthOrHeight, leftOrTop])
 
   const visibleItems = useMemo(() => {
     return rangeResult

@@ -8,8 +8,7 @@
     "speedscope": "./bin/cli.mjs"
   },
   "scripts": {
-    "deploy": "./scripts/deploy.sh",
-    "prepack": "./scripts/prepack.sh --outdir \"$(pwd)/dist/release\" --protocol file",
+    "prepack": "tsx scripts/prepack.ts --outdir dist/release --protocol file",
     "prettier": "prettier --write 'src/**/*.ts' 'src/**/*.tsx'",
     "lint": "eslint 'src/**/*.ts' 'src/**/*.tsx'",
     "jest": "./scripts/test-setup.sh && jest --runInBand",

@@ -19,45 +19,23 @@ function getStoredPreference(): ColorScheme {
     return ColorScheme.DARK
   } else if (storedPreference === 'LIGHT') {
     return ColorScheme.LIGHT
-  } else {
+  } else if (storedPreference === 'SYSTEM') {
     return ColorScheme.SYSTEM
+  } else {
+    return ColorScheme.DARK
   }
 }
 
-function matchMediaDarkColorScheme(): MediaQueryList {
-  return matchMedia('(prefers-color-scheme: dark)')
-}
-
 function nextColorScheme(scheme: ColorScheme): ColorScheme {
-  const systemPrefersDarkMode = matchMediaDarkColorScheme().matches
-
-  // We'll use a different cycling order for changing the color scheme depending
-  // on what the *current* system preference is. This should guarantee that when
-  // a user interacts with the color scheme toggle for the first time, it always
-  // changes the color scheme.
-  if (systemPrefersDarkMode) {
-    switch (scheme) {
-      case ColorScheme.SYSTEM: {
-        return ColorScheme.LIGHT
-      }
-      case ColorScheme.LIGHT: {
-        return ColorScheme.DARK
-      }
-      case ColorScheme.DARK: {
-        return ColorScheme.SYSTEM
-      }
+  switch (scheme) {
+    case ColorScheme.DARK: {
+      return ColorScheme.LIGHT
     }
-  } else {
-    switch (scheme) {
-      case ColorScheme.SYSTEM: {
-        return ColorScheme.DARK
-      }
-      case ColorScheme.DARK: {
-        return ColorScheme.LIGHT
-      }
-      case ColorScheme.LIGHT: {
-        return ColorScheme.SYSTEM
-      }
+    case ColorScheme.LIGHT: {
+      return ColorScheme.SYSTEM
+    }
+    case ColorScheme.SYSTEM: {
+      return ColorScheme.DARK
     }
   }
 }
@@ -83,7 +61,7 @@ colorSchemeAtom.subscribe(() => {
       break
     }
     case ColorScheme.SYSTEM: {
-      delete window.localStorage[localStorageKey]
+      window.localStorage[localStorageKey] = 'SYSTEM'
       break
     }
     default: {

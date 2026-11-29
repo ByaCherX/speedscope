@@ -1,9 +1,20 @@
 #!/usr/bin/env node
 const child_process = require('child_process')
 
+const schemaBin = require.resolve('typescript-json-schema/bin/typescript-json-schema')
+
 // Convert the file-format-spec.ts file into a json schema file
-let jsonSchema = child_process.execSync(
-  'node_modules/.bin/typescript-json-schema ./src/lib/file-format-spec.ts --titles --required --topRef "*" --skipLibCheck',
+let jsonSchema = child_process.execFileSync(
+  process.execPath,
+  [
+    schemaBin,
+    './src/lib/file-format-spec.ts',
+    '--titles',
+    '--required',
+    '--topRef',
+    '*',
+    '--skipLibCheck',
+  ],
   {
     encoding: 'utf8',
   },

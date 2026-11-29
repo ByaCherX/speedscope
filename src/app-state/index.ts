@@ -16,7 +16,18 @@ export const searchIsActiveAtom = new Atom<boolean>(false, 'searchIsActive')
 export const searchQueryAtom = new Atom<string>('', 'searchQueryAtom')
 
 // Which top-level view should be displayed
-export const viewModeAtom = new Atom<ViewMode>(ViewMode.CHRONO_FLAME_CHART, 'viewMode')
+export const viewModeAtom = new Atom<ViewMode>(ViewMode.CALL_TREE, 'viewMode')
+
+// Pyinstrument-style call tree & header display controls
+export type TimeFormat = 'absolute' | 'proportion'
+export const timeFormatAtom = new Atom<TimeFormat>('absolute', 'timeFormat')
+export const minProportionAtom = new Atom<number>(0.01, 'minProportion')
+export const hideLibraryFramesAtom = new Atom<boolean>(false, 'hideLibraryFrames')
+
+// Local-server-only source code panel state
+export const localSourceAvailableAtom = new Atom<boolean>(false, 'localSourceAvailable')
+export const localSourceRootAtom = new Atom<string | null>(null, 'localSourceRoot')
+export const sourcePanelOpenAtom = new Atom<boolean>(true, 'sourcePanelOpen')
 
 // The top-level profile group from which most other data will be derived
 export const profileGroupAtom = new ProfileGroupAtom(null, 'profileGroup')

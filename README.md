@@ -1,6 +1,14 @@
-English | [简体中文](./README-zh_CN.md)
-# 🔬speedscope 
-A fast, interactive web-based viewer for performance profiles. Supports import from a variety of profiles in a variety of languages (JS, Ruby, Python, Go & more). Try it here: https://www.speedscope.app
+# 🔬 speedscope
+
+> [!IMPORTANT]
+> This is a customized fork of [jlfwong/speedscope](https://github.com/jlfwong/speedscope) tailored for personal profiling workflows.
+>
+> **Added in this fork:**
+> - **Pyinstrument-style Call Tree view** as the default view, with hotspot heat coloring, collapsible frames, `<1%` low-weight grouping, and app vs. library filtering.
+> - **Dark-first UI refresh** with a Pyinstrument-inspired dark slate theme by default and Light / Dark / System theme switching across all views.
+> - **Source Code Performance Panel (local dev server only)** in Call Tree view, mapping profiled frames to local project files and displaying line-level performance costs.
+
+A fast, interactive web-based viewer for performance profiles. Supports import from a variety of profiles in a variety of languages (JS, Ruby, Python, Go & more). Try the upstream hosted version here: https://www.speedscope.app
 
 Given raw profiling data, speedscope allows you to interactively explore the data to get insight into what's slow in your application, or allocating all the memory, or whatever data is represented in the profiling data.
 
@@ -61,34 +69,46 @@ via npm:
 
 Invoking `speedscope /path/to/profile` will load speedscope in your default browser.
 
-## Self-contained directory
-
-If you don't have npm or node installed, you can also download a
-self-contained version from https://github.com/jlfwong/speedscope/releases.
-After you download the zip file from a release, simply unzip it and open the
-contained `index.html` in Chrome or Firefox.
-
 ## Importing via URL
 
 To load a specific profile by URL, you can append a hash fragment like `#profileURL=[URL-encoded profile URL]&title=[URL-encoded custom title]`. Note that the server hosting the profile must have CORS configured to allow AJAX requests from speedscope.
 
+## Fork Highlights
+
+- **Pyinstrument-Style Call Tree View (Default)**: Collapsible/expandable call tree with a top summary bar (Duration, Active, Samples, Frames), `Time` / `%` display toggle, hotspot heat coloring (`>=60%` red, `>=20%` yellow, `>=5%` green), automatic grouping of `<1%` low-weight frames behind clickable `"N frames hidden"` pills, and app vs. library frame dimming with a `Hide Libs` filter.
+- **Dark-First Theme & Refreshed UI**: Pyinstrument-inspired dark slate theme as default with Light / Dark / System theme switching applied consistently across Call Tree, Time Order, Left Heavy, and Sandwich views.
+- **Source Code Performance Panel (Local Dev Server Only)**:
+  - Available **only** when running via the local dev server (`yarn serve`); completely hidden in hosted web deployments and `file://` standalone builds.
+  - Configure the target project directory at startup or change it at runtime from the right-hand Source panel (persisted in `localStorage`):
+    ```bash
+    yarn serve --source-root /path/to/your/project
+    # or via environment variable
+    SPEEDSCOPE_SOURCE_ROOT=/path/to/your/project yarn serve
+    ```
+  - Includes read-only localhost (`127.0.0.1`) indexing with path-traversal/symlink protection; multi-layer file and symbol resolution (longest path-suffix matching for Docker/Windows/relative paths, fallback symbol definition search, and a multi-candidate switcher); hybrid line-level cost attribution (exact per-line frames, selected function header Total/Self, and heuristic direct child call-site attribution) across Python, JS/TS, Go, Rust, Java/Kotlin, C#, C/C++, Ruby, and PHP; zero-dependency syntax highlighting; and clickable call-site badges that expand and jump to child nodes in the Call Tree with `← Back` navigation history.
+
 ## Views
 
-### 🕰Time Order
-![Detail View](https://user-images.githubusercontent.com/150329/42108613-e6ef6d3a-7b8f-11e8-93d4-541b2cb93fe5.png)
+### 🌳 Call Tree
+![Call Tree View](assets/CallTree_overview.png)
 
-In the "Time Order" view (the default), call stacks are ordered left-to-right in the same order as they occurred in the input file, which is usually going to be the chronological order they were recorded in. This view is most helpful for understanding the behavior of an application over time, e.g. "first the data is fetched from the database, then the data is prepared for serialization, then the data is serialized to JSON". 
+In the "Call Tree" view (the default in this fork), the profile is presented as a collapsible Pyinstrument-style hierarchy sorted by cost. You can toggle between absolute `Time` and `%` percentages, filter out library frames with `Hide Libs`, expand grouped `<1%` frames via `"N frames hidden"` pills, and—when running via the local dev server—inspect line-level performance costs in the right-hand Source Code panel.
+
+### 🕰Time Order
+![Detail View](assets/TimeOrder_overview.png)
+
+In the "Time Order" view, call stacks are ordered left-to-right in the same order as they occurred in the input file, which is usually going to be the chronological order they were recorded in. This view is most helpful for understanding the behavior of an application over time, e.g. "first the data is fetched from the database, then the data is prepared for serialization, then the data is serialized to JSON". 
 
 The horizontal axis represents the "weight" of each stack (most commonly CPU time), and the vertical axis shows you the stack active at the time of the sample. If you click on one of the frames, you'll be able to see summary statistics about it.
 
 
 ### ⬅️Left Heavy
-![Left Heavy View](https://user-images.githubusercontent.com/150329/44534434-a05f8380-a6ac-11e8-86ac-e3e05e577c52.png)
+![Left Heavy View](assets/LeftHeavy_overview.png)
 
 In the "Left Heavy" view, identical stacks are grouped together, regardless of whether they were recorded sequentially. Then, the stacks are sorted so that the heaviest stack for each parent is on the left -- hence "left heavy". This view is useful for understanding where all the time is going in situations where there are hundreds or thousands of function calls interleaved between other call stacks.
 
 ### 🥪 Sandwich
-![Sandwich View](https://user-images.githubusercontent.com/150329/42108467-76a57baa-7b8f-11e8-815f-1df7b6ac3ede.png)
+![Sandwich View](assets/Sandwich_overview.png)
 
 The Sandwich view is a table view in which you can find a list of all functions and their associated times. You can sort by self time or total time.
 It's called "Sandwich" view because if you select one of the rows in the table, you can see flamegraphs for all the callers and callees of the selected
@@ -118,9 +138,10 @@ Once a profile has loaded, the main view is split into two: the top area is the 
 * `-`: zoom out
 * `0`: zoom out to see the entire profile
 * `w`/`a`/`s`/`d` or arrow keys: pan around the profile
-* `1`: Switch to the "Time Order" view
-* `2`: Switch to the "Left Heavy" view
-* `3`: Switch to the "Sandwich" view
+* `1`: Switch to the "Call Tree" view
+* `2`: Switch to the "Time Order" view
+* `3`: Switch to the "Left Heavy" view
+* `4`: Switch to the "Sandwich" view
 * `r`: Collapse recursion in the flamegraphs
 * `Cmd+S`/`Ctrl+S` to save the current profile
 * `Cmd+O`/`Ctrl+O` to open a new profile

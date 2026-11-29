@@ -2,13 +2,14 @@ import {StyleSheet, css} from 'aphrodite'
 import {h, createContext, ComponentChildren, Fragment} from 'preact'
 import {useCallback, useRef, useEffect, useMemo} from 'preact/hooks'
 import {memo} from 'preact/compat'
-import {Sizes, FontSize} from './style'
+import {FontSize} from './style'
 import {ProfileSearchResults} from '../lib/profile-search'
 import {Profile} from '../lib/profile'
 import {useActiveProfileState} from '../app-state/active-profile-state'
 import {useTheme, withTheme} from './themes/theme'
 import {searchIsActiveAtom, searchQueryAtom} from '../app-state'
 import {useAtom} from '../lib/atom'
+import {ArrowDownIcon, ArrowUpIcon, CloseIcon, SearchIcon} from './icons'
 
 function stopPropagation(ev: Event) {
   ev.stopPropagation()
@@ -134,10 +135,13 @@ export const SearchView = memo(
 
     return (
       <div className={css(style.searchView)}>
-        <span className={css(style.icon)}>🔍</span>
+        <span className={css(style.icon)}>
+          <SearchIcon size={13} />
+        </span>
         <span className={css(style.inputContainer)}>
           <input
             className={css(style.input)}
+            placeholder="Filter frames..."
             value={searchQuery}
             onInput={onInput}
             onKeyDown={onKeyDown}
@@ -151,28 +155,32 @@ export const SearchView = memo(
             <span className={css(style.resultCount)}>
               {resultIndex == null ? '?' : resultIndex + 1}/{numResults}
             </span>
-            <button className={css(style.icon, style.button)} onClick={selectPrev}>
-              ⬅️
+            <button
+              type="button"
+              className={css(style.icon, style.button)}
+              onClick={selectPrev}
+              title="Previous match (Shift+Enter)"
+            >
+              <ArrowUpIcon size={13} />
             </button>
-            <button className={css(style.icon, style.button)} onClick={selectNext}>
-              ➡️
+            <button
+              type="button"
+              className={css(style.icon, style.button)}
+              onClick={selectNext}
+              title="Next match (Enter)"
+            >
+              <ArrowDownIcon size={13} />
             </button>
           </Fragment>
         )}
-        <svg
-          className={css(style.icon)}
+        <button
+          type="button"
+          className={css(style.icon, style.button)}
           onClick={close}
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+          title="Close search (Esc)"
         >
-          <path
-            d="M4.99999 4.16217L11.6427 10.8048M11.6427 4.16217L4.99999 10.8048"
-            stroke={theme.altFgSecondaryColor}
-          />
-        </svg>
+          <CloseIcon size={13} />
+        </button>
       </div>
     )
   },
@@ -182,56 +190,70 @@ const getStyle = withTheme(theme =>
   StyleSheet.create({
     searchView: {
       position: 'absolute',
-      top: 0,
-      right: 10,
-      height: Sizes.TOOLBAR_HEIGHT,
-      width: 16 * 13,
-      borderWidth: 2,
-      borderColor: theme.altFgPrimaryColor,
+      top: 8,
+      right: 12,
+      height: 30,
+      width: 260,
+      borderWidth: 1,
+      borderColor: theme.selectionPrimaryColor,
       borderStyle: 'solid',
+      borderRadius: 6,
+      boxShadow: '0 6px 20px rgba(0, 0, 0, 0.3)',
       fontSize: FontSize.LABEL,
       boxSizing: 'border-box',
-      background: theme.altBgSecondaryColor,
-      color: theme.altFgPrimaryColor,
+      background: theme.bgElevatedColor,
+      color: theme.fgPrimaryColor,
       display: 'flex',
       alignItems: 'center',
+      padding: '0 6px',
+      zIndex: 5,
     },
     inputContainer: {
       flexShrink: 1,
       flexGrow: 1,
       display: 'flex',
+      minWidth: 0,
     },
     input: {
       width: '100%',
       border: 'none',
       background: 'none',
-      fontSize: FontSize.LABEL,
-      lineHeight: `${Sizes.TOOLBAR_HEIGHT}px`,
-      color: theme.altFgPrimaryColor,
+      fontSize: 12,
+      lineHeight: '26px',
+      color: theme.fgPrimaryColor,
       ':focus': {
         border: 'none',
         outline: 'none',
       },
       '::selection': {
         color: theme.altFgPrimaryColor,
-        background: theme.selectionPrimaryColor,
+        background: theme.selectionSecondaryColor,
       },
     },
     resultCount: {
-      verticalAlign: 'middle',
+      fontSize: 11,
+      color: theme.fgSecondaryColor,
+      marginRight: 4,
+      whiteSpace: 'nowrap',
     },
     icon: {
       flexShrink: 0,
-      verticalAlign: 'middle',
-      height: '100%',
-      margin: '0px 2px 0px 2px',
-      fontSize: FontSize.LABEL,
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: theme.fgSecondaryColor,
+      margin: '0 2px',
     },
     button: {
-      display: 'inline',
       background: 'none',
       border: 'none',
-      padding: 0,
+      padding: 2,
+      borderRadius: 4,
+      cursor: 'pointer',
+      ':hover': {
+        color: theme.fgPrimaryColor,
+        background: theme.bgHoverColor,
+      },
       ':focus': {
         outline: 'none',
       },

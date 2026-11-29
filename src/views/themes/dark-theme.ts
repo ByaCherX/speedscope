@@ -6,24 +6,30 @@ import {Theme} from './theme'
 // colors are theme specific, and we want all color values to come from the
 // active theme.
 enum Colors {
-  LIGHTER_GRAY = '#D0D0D0',
-  LIGHT_GRAY = '#BDBDBD',
-  GRAY = '#666666',
-  DARK_GRAY = '#222222',
-  DARKER_GRAY = '#0C0C0C',
-  OFF_BLACK = '#060606',
-  BLACK = '#000000',
-  BLUE = '#00769B',
-  PALE_BLUE = '#004E75',
-  GREEN = '#0F8A42',
-  LIGHT_BROWN = '#D6AE24',
-  BROWN = '#A66F1C',
+  LIGHTER_GRAY = '#E6ECEE',
+  ALT_FG = '#F3F6F7',
+  ALT_FG_MUTED = '#949FA6',
+  GRAY = '#8D979D',
+  SLATE_HOVER = '#383F43',
+  SLATE_PRIMARY = '#303538',
+  SLATE_SECONDARY = '#292F32',
+  SLATE_ELEVATED = '#252A2D',
+  SLATE_TAB = '#32393D',
+  BLUE = '#5DB3FF',
+  PALE_BLUE = '#2E4D66',
+  GREEN = '#7ED321',
+  RED = '#FF4159',
+  YELLOW = '#D8CB2A',
+  LIGHT_YELLOW = '#F2E56B',
+  DARK_TEXT = '#1E2326',
+  APP_BLUE = '#60C3FF',
+  LIB_GRAY = '#8A949A',
 }
 
-const C_0 = 0.2
-const C_d = 0.1
-const L_0 = 0.2
-const L_d = 0.1
+const C_0 = 0.22
+const C_d = 0.08
+const L_0 = 0.28
+const L_d = 0.08
 
 const colorForBucket = (t: number) => {
   const x = triangle(30.0 * t)
@@ -36,8 +42,8 @@ const colorForBucketGLSL = `
   vec3 colorForBucket(float t) {
     float x = triangle(30.0 * t);
     float H = 360.0 * (0.9 * t);
-    float C = ${C_0.toFixed(1)} + ${C_d.toFixed(1)} * x;
-    float L = ${L_0.toFixed(1)} - ${L_d.toFixed(1)} * x;
+    float C = ${C_0.toFixed(2)} + ${C_d.toFixed(2)} * x;
+    float L = ${L_0.toFixed(2)} - ${L_d.toFixed(2)} * x;
     return hcl2rgb(H, C, L);
   }
 `
@@ -46,23 +52,34 @@ export const darkTheme: Theme = {
   fgPrimaryColor: Colors.LIGHTER_GRAY,
   fgSecondaryColor: Colors.GRAY,
 
-  bgPrimaryColor: Colors.OFF_BLACK,
-  bgSecondaryColor: Colors.DARKER_GRAY,
+  bgPrimaryColor: Colors.SLATE_PRIMARY,
+  bgSecondaryColor: Colors.SLATE_SECONDARY,
 
-  altFgPrimaryColor: Colors.LIGHTER_GRAY,
-  altFgSecondaryColor: Colors.GRAY,
+  altFgPrimaryColor: Colors.ALT_FG,
+  altFgSecondaryColor: Colors.ALT_FG_MUTED,
 
-  altBgPrimaryColor: Colors.BLACK,
-  altBgSecondaryColor: Colors.DARKER_GRAY,
+  altBgPrimaryColor: Colors.SLATE_ELEVATED,
+  altBgSecondaryColor: Colors.SLATE_TAB,
 
   selectionPrimaryColor: Colors.BLUE,
   selectionSecondaryColor: Colors.PALE_BLUE,
 
   weightColor: Colors.GREEN,
 
-  searchMatchTextColor: Colors.DARKER_GRAY,
-  searchMatchPrimaryColor: Colors.BROWN,
-  searchMatchSecondaryColor: Colors.LIGHT_BROWN,
+  searchMatchTextColor: Colors.DARK_TEXT,
+  searchMatchPrimaryColor: Colors.YELLOW,
+  searchMatchSecondaryColor: Colors.LIGHT_YELLOW,
+
+  bgHoverColor: Colors.SLATE_HOVER,
+  bgElevatedColor: Colors.SLATE_ELEVATED,
+  borderColor: 'rgba(255, 255, 255, 0.09)',
+  guideLineColor: 'rgba(255, 255, 255, 0.11)',
+  heatHighColor: Colors.RED,
+  heatMediumColor: Colors.YELLOW,
+  heatLowColor: Colors.GREEN,
+  heatMutedColor: Colors.GRAY,
+  appCodeColor: Colors.APP_BLUE,
+  libraryCodeColor: Colors.LIB_GRAY,
 
   colorForBucket,
   colorForBucketGLSL,

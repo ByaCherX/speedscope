@@ -506,17 +506,19 @@ const getStyle = withTheme(theme =>
       alignItems: 'stretch',
     },
     filterInput: {
-      color: theme.altFgPrimaryColor,
-      background: theme.altBgSecondaryColor,
-      borderRadius: 5,
-      padding: 5,
-      border: 'none',
+      color: theme.fgPrimaryColor,
+      background: theme.bgPrimaryColor,
+      borderRadius: 6,
+      padding: '6px 8px',
+      border: `1px solid ${theme.borderColor}`,
+      fontSize: 12,
       ':focus': {
         outline: 'none',
+        borderColor: theme.selectionPrimaryColor,
       },
       '::selection': {
         color: theme.altFgPrimaryColor,
-        background: theme.selectionPrimaryColor,
+        background: theme.selectionSecondaryColor,
       },
     },
     caret: {
@@ -524,7 +526,7 @@ const getStyle = withTheme(theme =>
       height: 0,
       borderLeft: '5px solid transparent',
       borderRight: '5px solid transparent',
-      borderBottom: '5px solid black',
+      borderBottom: `5px solid ${theme.bgElevatedColor}`,
     },
     highlighted: {
       background: theme.selectionSecondaryColor,
@@ -637,8 +639,12 @@ const getStyle = withTheme(theme =>
     profileSelectBox: {
       width: '100%',
       paddingBottom: 10,
-      background: theme.altBgPrimaryColor,
-      color: theme.altFgPrimaryColor,
+      background: theme.bgElevatedColor,
+      color: theme.fgPrimaryColor,
+      border: `1px solid ${theme.borderColor}`,
+      borderRadius: 8,
+      boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4)',
+      overflow: 'hidden',
     },
     profileSelectOuter: {
       width: '100%',
